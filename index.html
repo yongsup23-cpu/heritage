@@ -93,7 +93,8 @@ h2{font-family:var(--serif);font-size:22px;margin:0 0 4px}
 .fcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .fcard figcaption{padding:10px 14px 14px} .fcard b{display:block;font-size:17px} .fcard span{color:var(--mute);font-size:14px}
 .frame{position:relative;width:100%;height:calc(100vh - 118px);min-height:480px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame.blocked{display:flex;align-items:center;justify-content:center;background:var(--bg2)}
+.frame.blocked p{margin:0;padding:24px;text-align:center;font-size:clamp(17px,2.2vw,24px);font-weight:700;color:var(--ink);word-break:keep-all}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;color:var(--mute);font-size:13px}
 .row code{color:var(--ink);background:var(--bg2);border:1px solid var(--line);padding:3px 8px;border-radius:3px;word-break:break-all}
 @media (prefers-reduced-motion:reduce){.leaf{transition:none}}
@@ -167,7 +168,7 @@ h2{font-family:var(--serif);font-size:22px;margin:0 0 4px}
  <div class="flist" role="list"><button class="fitem on" data-i="0"><b><em>1</em>자유 이동</b><span>빈 곳을 클릭하거나 방향키로 전시관 안을 자유롭게 이동</span></button><button class="fitem" data-i="1"><b><em>2</em>사진 검색</b><span>입구 모니터에 단어를 넣으면 해당 사진이 차례로 나옵니다</span></button><button class="fitem" data-i="2"><b><em>3</em>자동 관람</b><span>사진 앞으로 차례로 이동하며 설명을 보여 줍니다</span></button><button class="fitem" data-i="3"><b><em>4</em>크게 보기</b><span>사진을 확대하고 연도·설명을 함께 확인합니다</span></button><button class="fitem" data-i="4"><b><em>5</em>로비 화면</b><span>실제 날씨·시간·계절을 천장에 반영</span></button><button class="fitem" data-i="5"><b><em>6</em>창업 택시</b><span>1935년형 포드 디럭스를 3D로 재현, 360° 관람</span></button></div></div>
 </section>
 <section class="pane" id="a-live" data-sub="a" data-name="아카이브 전시관" hidden>
- <div class="frame"><iframe id="arcFrame" title="아카이브" src="about:blank" data-src="https://yongsup23-cpu.github.io/cyber9/" allow="fullscreen; autoplay; gyroscope; accelerometer" allowfullscreen></iframe></div>
+ <div class="frame blocked" role="status"><p>아카이브 전시관은 관리자에 의해 차단되었습니다.</p></div>
 </section>
 </div>
 <script>
@@ -177,11 +178,9 @@ let lastSub={v:'v-ov',b:'b-ov',a:'a-ov'};
 function open(id){const p=document.getElementById(id); if(!p) return; const m=p.dataset.sub; lastSub[m]=id;
   mains.forEach(b=>b.setAttribute('aria-selected',b.dataset.main===m));
   subs.innerHTML=''; panes.filter(x=>x.dataset.sub===m).forEach(x=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=x.dataset.name;b.setAttribute('aria-selected',x.id===id);b.onclick=()=>open(x.id);subs.appendChild(b)});
-  if(m==='a'){const a=document.createElement('a');a.className='btn sm newwin';a.href='https://yongsup23-cpu.github.io/cyber9/';a.target='_blank';a.rel='noopener';a.textContent='새 창으로 열기 ↗';subs.appendChild(a)}
   panes.forEach(x=>x.hidden=x.id!==id);
   document.querySelectorAll('.ctl').forEach(c=>c.hidden=c.dataset.for!==id);
   if(id!=='v-play'){try{document.getElementById('vid').pause()}catch(e){}}
-  if(id==='a-live'){const f=document.getElementById('arcFrame');if(f.src==='about:blank')f.src=f.dataset.src}
   try{history.replaceState(null,'','#'+id)}catch(e){} window.scrollTo(0,0);}
 mains.forEach(b=>b.onclick=()=>open(lastSub[b.dataset.main]));
 {const fb=document.getElementById('fsBtn'),de=document.documentElement;
